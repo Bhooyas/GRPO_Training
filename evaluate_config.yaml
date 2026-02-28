@@ -1,0 +1,22 @@
+dataset:
+  seed: 42
+  size: 100
+batch_size: 8
+model:
+  names: 
+    - Qwen2.5-0.5B-Instruct-linearexpression
+    - Qwen2.5-0.5B-Instruct-SFT
+    - Qwen/Qwen2.5-0.5B-Instruct
+  system_prompt: | 
+    You are an AI assistant.
+    Solve the user's question and produce your output in exactly this format:
+    <think>
+    Reasoning process.
+    </think>
+    <answer>
+    Final answer only.
+    </answer>
+    Do not explain your reasoning inside the answer tags, provide only the final answer. When an example is provided, you should strictly follow the format of the output/answer in that example.
+logger:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(funcName)s | %(message)s"

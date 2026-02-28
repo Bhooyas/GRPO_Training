@@ -1,0 +1,46 @@
+dataset:
+  train:
+    seed: 2
+    size: 300
+model:
+  name: Qwen/Qwen2.5-0.5B-Instruct
+  output_dir: Qwen2.5-0.5B-Instruct-SFT-10
+  system_prompt: | 
+    You are an AI assistant.
+    Solve the user's question and produce your output in exactly this format:
+    <think>
+    Reasoning process.
+    </think>
+    <answer>
+    Final answer only.
+    </answer>
+    Do not explain your reasoning inside the answer tags, provide only the final answer. When an example is provided, you should strictly follow the format of the output/answer in that example.
+
+  lora_config:
+    r: 8
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules:
+      - q_proj 
+      - k_proj
+      - v_proj
+      - o_proj
+    task_type: CAUSAL_LM
+  trainer_args:
+    output_dir: sft_train
+    per_device_train_batch_size: 4
+    gradient_accumulation_steps: 4
+    logging_first_step: true
+    logging_steps: 1
+    logging_strategy: steps
+    learning_rate: !!float 5e-05
+    lr_scheduler_type: cosine
+    max_steps: 10
+    save_strategy: steps
+    save_steps: 50
+    save_total_limit: 5
+    seed: 42
+    warmup_ratio: 0.2
+logger:
+  level: INFO
+  format: "%(asctime)s | %(levelname)s | %(funcName)s | %(message)s"
